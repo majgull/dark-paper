@@ -1,15 +1,20 @@
 # Changelog
 
 All notable changes to this repository are recorded here. A version names a
-tagged release: `v1.0` is the first release, and `v1.1` is an errata release.
+tagged release: `v1.0` is the first release, `v1.1` is an errata release, and
+`v1.2` rewrites the summary for readers outside the field.
 
-## Unreleased
+## v1.2 (2026-12-10)
+
+The paper's numbers, the run log and the evidence revision are unchanged.
 
 - The summary was rewritten as a plain-language summary for readers outside
   the field: the problem first, then the three questions, one finding and one
   takeaway each, and the limits in one section. Its numbers still come from
   `numbers.md` through `summary.src.md`; the paper and its numbers are
   unchanged. The README calls it the plain-language summary.
+- The citation target in the paper and the README is now `v1.2`, the latest
+  release, dated December 2026.
 
 ## v1.1 (2026-09-24)
 

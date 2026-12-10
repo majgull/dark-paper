@@ -446,7 +446,7 @@ What a stranger would still need to rebuild the serving side is named here rathe
 
 Where a working note and the run log disagree, this paper follows the log. There is one such place: a note splits the eleven call-ceiling endings of the first round as seven at the smallest budget and three at the middle one, which is both a wrong split and a wrong total; the closing records carry 8 and 3. The note now carries a dated line saying so.
 
-**How to cite.** The citation target is the tagged release of this repository, `v1.0`, at `https://github.com/majgull/dark-paper/releases/tag/v1.0`; the tag names the commit this paper was rendered from, and a revised paper gets a later tag, so a citation of `v1.0` always reaches this text and these numbers. Cite it as: majgull, *A model alone in a throwaway machine: how its work was judged, what tools changed, and what more thinking bought*, release `v1.0` of `github.com/majgull/dark-paper`, September 2026.
+**How to cite.** The citation target is the tagged release of this repository, `v1.2`, at `https://github.com/majgull/dark-paper/releases/tag/v1.2`; the tag names the commit this paper was rendered from, and a revised paper gets a later tag, so a citation of `v1.2` always reaches this text and these numbers. Cite it as: majgull, *A model alone in a throwaway machine: how its work was judged, what tools changed, and what more thinking bought*, release `v1.2` of `github.com/majgull/dark-paper`, December 2026.
 
 ## 9. Provenance
 
