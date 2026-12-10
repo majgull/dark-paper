@@ -1,69 +1,44 @@
-# A model alone in a throwaway machine: how its work was judged, what tools changed, and what more thinking bought
+# Letting an AI write code with nobody watching: a small experiment
 
-**The paper in five minutes.** A language model wrote code alone, in a virtual machine made for one task and deleted after it, judged by tests it never saw. 8 small tasks, 6 models, 80 runs on the tools question and 144 per round on the thinking question, run twice. One command, given at the end, re-derives every number here from the committed run log.
+*A plain-language summary of the paper [A model alone in a throwaway machine](paper.md). About three minutes to read.*
 
-Language models wrote the code, ran the rounds and wrote the text; one person set the questions, took the decisions and read every draft (section 8 of the paper says who did what). Public domain. The paper: [paper.md](paper.md).
+## The problem
 
-## The setup, as a picture
+AI models are more and more often allowed to write and run code by themselves. The usual safeguard is to have a rule set, or a person, approve each command the model wants to run. That is hard to get right: too strict, and the work stalls until someone looks; too loose, and the model finds a way around the rules.
 
-![Figure 1: one run, from task to verdict, and the boundary around it](figs/f1-system.svg)
+This study tries the other approach. Each task gets a fresh, disposable computer. The model may do what it likes inside it, the computer is thrown away afterwards, and the work is judged only by tests the model never sees. Nobody approves anything and nobody watches. The question is what this approach costs, and what makes it work better.
 
-- One virtual machine per task, deleted when the task ends; nobody watches, nobody approves a command.
-- Tests the model never sees decide the result, in a second fresh machine.
-- Limits frozen in a file before the round, its name and hash on every run's opening record.
-- One append-only log, an opening and a closing row per run, committed with its hash.
+## What was tested
 
-## The tests were tested before they judged anything
+6 AI models attempted the same 8 small programming tasks, several hundred attempts in all, to answer three questions:
 
-![Figure 2: how the hidden tests were checked before they judged anything](figs/f2-tests.svg)
+- Can the automatic grading be trusted?
+- Does giving the model more tools, a command line and access to files, help it succeed?
+- Does letting the model think before it answers help, and what does that cost?
 
-- Two solutions written by models not under test pass 63 and 64 of the 64 hidden tests; the one failure is a ruling against the solution, on an Arabic-Indic digit.
-- 29 deliberately broken solutions all fail the tests; as first written they let 2 through, and two fixes closed both holes before any measurement.
-- Scoring 41 older results again under the fixed tests changed 0 verdicts.
+## What we found
 
-## A shell and file tools changed no verdict, and cost three and a half times the calls
+**The grader had to be checked before it judged anything, and it had holes.** Before any measurement, the tests were run against known-good solutions and against 29 deliberately broken ones. 2 broken solutions got through. Both holes were fixed before any real measurement. *Takeaway: an automated evaluation is only as good as its tests, and the tests need testing too.*
 
-![Figure 3: every run of the tools comparison, one mark each](figs/f3-rq2-outcome-grid.svg)
+**More tools did not mean more success.** With a command line and file tools, the model solved 32 of 40 attempts. Without them it solved 35 of 40, a difference too small to call. With tools it also made three and a half times as many calls to the model. *Takeaway: on small, well-defined tasks, the simpler setup did as well for a fraction of the cost.*
 
-| | no tools | shell |
-|---|---|---|
-| runs solved, of 40 | 35 | 32 |
-| runs solved, of the runs that reached a test | 35 of 39 | 32 of 40 |
-| tasks solved in at least one of five rounds, of 8 | 8 | 7 |
-| model calls, total | 74 | 266 |
+**Thinking helped every model, and a little thinking was usually faster than none.** All six models solved more tasks when they were allowed to reason before answering: 28 of 48 attempts with no thinking, 36 of 48 with the largest budget. For 5 of the six models, a moderate amount of thinking finished sooner than none at all. Without it, models often got stuck sending the same answer again and again until they ran out of attempts. *Takeaway: a modest thinking budget improved both quality and speed here. The extra cost appeared only at the largest budget.*
 
-No paired test separates the arms. One model, eight tasks, five rounds per arm; the arms also differ in reasoning spent under the same cap, so this round cannot say which a verdict follows.
+## How far this goes
 
-## Every model solved more with a thinking budget, the middle budget was cheaper than none, and a model with no budget repeats itself
+This is a small study: eight small tasks and six models. When the thinking experiment was run a second time, the direction held but the result was less clear-cut. For 4 of the six models, turning thinking off also changed another setting at the same time, so part of that effect may come from the other setting. Nothing here speaks to large codebases or to other kinds of work. The security of the disposable computers was assumed, not tested. The paper lists every known weakness.
 
-![Figure 4: in round one, every model solved more tasks with a thinking budget than without one](figs/f4-rq3-solved.svg)
+## How it was made
 
-- Solved runs: 28, 33 and 36 of 48 at no reasoning, the middle budget and the largest; six of six models improved from none to the largest (sign test p = 0.031).
-- The middle budget cost less wall time than no reasoning in 5 of the six models.
-- The mechanism, from the record: with no reasoning budget, 41 per cent of calls repeated a reply the run had already sent, against 6 per cent at the largest budget.
+One person, majgull, designed the study, made every decision and reviewed every draft. AI models, working as a coordinated team of coding agents, built the pipeline, ran the experiments unattended and wrote the code and the paper; section 8 of the paper says who did what. The whole repository is dedicated to the public domain.
 
-For four of the six models the chat template moved with the budget, so two things moved at once. Run a second time, the direction held and the sharpness did not (p = 0.227 on the differing pairs).
+## For the technical reader
 
-## What is not claimed, and what comes next
-
-- Nothing here generalises to other kinds of task, to larger repositories, or to models outside the six named.
-- Two rounds are two observations: counts, not a variance, an interval or an effect size.
-- Not a security result: isolation is the premise, checked once from inside a live machine, never tested.
-- Next round, in order: the no-reasoning cells through the same deployment as the other budgets; sampling parameters and a timestamp per call in every record; more rounds per cell; a tools comparison that holds reasoning spent level; then the two designed questions, isolation against approval per command, and the shape of the task text.
-
-## How this was made
-
-By one person and several language models, and the split is stated so a reader can weigh it. majgull chose the questions, the task classes, the models, the limits and the licence, took the decisions the paper records as decisions, and reviewed every draft with inline comments. Claude, running as a coding agent on his machine, coordinated: it planned and launched every batch, wrote the appendix and figure scripts, and wrote the paper. Delegated sessions of DeepSeek, GLM and Claude Sonnet models wrote the runner and the bench, the tasks with their gold solutions and mutants, and reviewed the tree. No line of code or prose in this repository was typed by a person. Section 8 of the paper says the same in more detail, and says why the repository is dedicated to the public domain rather than licensed.
-
-The whole repository, code, paper and evidence, is dedicated to the public domain under CC0; nothing asks for attribution, and a citation is welcome.
-
-## Check it yourself
-
-With Python, git, jq and pytest, from the root of this repository and of the tool's:
+The [paper's abstract](paper.md#abstract) gives every count with its test, and the paper's figures show the setup and each run. Every number here and in the paper re-derives from the committed run log. With Python, git, jq and pytest, from the root of this repository:
 
 ```
-python3 tools/fetch-evidence.py                # the run log, from the dataset, hashes checked
-python3 appendix.py --check                    # every number, re-derived
-cd ../dark/runner && python3 -m pytest -q tests  # the pipeline
-cd ../bench && python3 tools/check_tasks.py    # the task set
+python3 tools/fetch-evidence.py   # the run log, from the dataset, hashes checked
+python3 appendix.py --check       # every number, re-derived
 ```
+
+The [README](README.md) has the rest: the tool repository, the task set and the dataset.
