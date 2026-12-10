@@ -52,7 +52,7 @@ The evidence files are the ones the experiments wrote, with one kind of change: 
 
 ## How to cite
 
-The citation target is the tagged release `v1.0`, at https://github.com/majgull/dark-paper/releases/tag/v1.0; the tag names the commit the paper was rendered from, and a revised paper gets a later tag. Cite it as: majgull, *A model alone in a throwaway machine: how its work was judged, what tools changed, and what more thinking bought*, release `v1.0` of github.com/majgull/dark-paper, September 2026.
+The citation target is the tagged release `v1.2`, at https://github.com/majgull/dark-paper/releases/tag/v1.2; the tag names the commit the paper was rendered from, and a revised paper gets a later tag. Cite it as: majgull, *A model alone in a throwaway machine: how its work was judged, what tools changed, and what more thinking bought*, release `v1.2` of github.com/majgull/dark-paper, December 2026. Each release and what it changed is in `CHANGELOG.md`.
 
 ## License
 
