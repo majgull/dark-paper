@@ -18,7 +18,7 @@ This study tries the other approach. Each task gets a fresh, disposable computer
 
 ## What we found
 
-**The grader had to be checked before it judged anything, and it had holes.** Before any measurement, the tests were run against known-good solutions and against {{num:mutants-written}} deliberately broken ones. {{num:mutants-the-suite-as-written-missed}} broken solutions got through. Both holes were fixed before any real measurement. *Takeaway: an automated evaluation is only as good as its tests, and the tests need testing too.*
+**The grader had to be checked before it judged anything, and it had holes.** Before any measurement, the tests were run against known-good solutions and against {{num:mutants-written}} deliberately broken ones. The tests as first written let {{num:mutants-the-suite-as-written-missed}} of them through. Both holes were fixed before any real measurement. *Takeaway: an automated evaluation is only as good as its tests, and the tests need testing too.*
 
 **More tools did not mean more success.** With a command line and file tools, the model solved {{num:session-runs-solved-of-40}} of {{num:runs-per-arm-in-rq2}} attempts. Without them it solved {{num:pipeline-runs-solved-of-40}} of {{num:runs-per-arm-in-rq2}}, a difference too small to call. With tools it also made three and a half times as many calls to the model. *Takeaway: on small, well-defined tasks, the simpler setup did as well for a fraction of the cost.*
 
